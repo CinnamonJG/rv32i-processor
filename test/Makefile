@@ -1,10 +1,14 @@
 SIM = icarus
 TOPLEVEL_LANG = verilog
 
-VERILOG_SOURCES = $(abspath ../src/alu.v)
+UNIT ?= alu
 
-COCOTB_TOPLEVEL = rv32i_alu
-COCOTB_TEST_MODULES = test_alu
+VERILOG_SOURCES = $(abspath ../src/$(UNIT).v)
+
+COCOTB_TOPLEVEL = rv32i_$(UNIT)
+COCOTB_TEST_MODULES = test_$(UNIT)
+
+SIM_BUILD = sim_build/$(UNIT)
 
 WAVES = 1
 
